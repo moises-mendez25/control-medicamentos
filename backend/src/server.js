@@ -13,7 +13,7 @@ app.use(express.json());
 // app.use('/auth', require('./routes/auth'));
    app.use('/proveedores', require('./routes/proveedores'));
    app.use('/productos', require('./routes/productos'));
-// app.use('/recepciones', require('./routes/recepciones'));
+   app.use('/recepciones', require('./routes/recepciones'));
 
 app.get('/', (req, res) => {
     res.send('API de Inventario de Medicamentos funcionando!');
