@@ -8,5 +8,23 @@ const pool = mysql.createPool({
   database: process.env.DB_DATABASE,
   
 });
+/** 
+// A function to test the connection
+async function testConnection() {
+  try {
+    const connection = await pool.getConnection();
+    console.log('¡Conexión a la base de datos exitosa! 🎉');
+    connection.release(); // Release the connection back to the pool
+  } catch (err) {
+    console.error('Error al conectar a la base de datos: ❌', err.message);
+    process.exit(1); // Exit with an error code
+  } finally {
+    pool.end(); // Close the pool after the test
+  }
+}
+
+testConnection();
+
+*/
 
 module.exports = pool;
