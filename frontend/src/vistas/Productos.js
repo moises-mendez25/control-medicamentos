@@ -104,37 +104,45 @@ const Productos = () => {
 
   return (
     <div>
-      <h1>Gestión de Productos</h1>
       
-      {/* Formulario de Búsqueda */}
-      <h2>Búsqueda de Producto</h2>
-      <div>
-        <input 
-          type="text" 
-          value={searchCodigo} 
-          onChange={(e) => setSearchCodigo(e.target.value)} 
-          placeholder="Buscar por Código" 
-        />
-        <button onClick={handleSearch}>Buscar</button>
-        <button onClick={showAllProductos}>Ver Todos</button>
-      </div>
 
       {/* Formulario de Creación/Edición */}
-      <h2>{editingCodigo ? 'Actualizar Producto' : 'Crear Producto'}</h2>
-      <form onSubmit={handleSubmit}>
-        <input type="text" name="codigo" value={form.codigo} onChange={handleChange} placeholder="Código" required />
-        <input type="text" name="nombre" value={form.nombre} onChange={handleChange} placeholder="Nombre" required />
-        <input type="text" name="descripcion" value={form.descripcion} onChange={handleChange} placeholder="Descripción" />
-        <input type="text" name="estado" value={form.estado} onChange={handleChange} placeholder="Estado (Activo o Inactivo)" />
-        <input type="text" name="nombreLaboratorio" value={form.nombreLaboratorio} onChange={handleChange} placeholder="Nombre Laboratorio" />
-        <input type="date" name="fechaRegistro" value={form.fechaRegistro} onChange={handleChange} placeholder="Fecha de Registro" />
-        <button type="submit">{editingCodigo ? 'Actualizar' : 'Crear'}</button>
-        <button type="button" onClick={handleClearForm}>Limpiar</button>
-      </form>
+      <div className="form-container">
+        <h2>{editingCodigo ? 'Actualizar Producto' : 'Crear Producto' }</h2>
+        <form onSubmit={handleSubmit} className="proveedores-form">
+          <input type="text" name="codigo" value={form.codigo} onChange={handleChange} placeholder="Código" required />
+          <input type="text" name="nombre" value={form.nombre} onChange={handleChange} placeholder="Nombre" required />
+          <input type="text" name="descripcion" value={form.descripcion} onChange={handleChange} placeholder="Descripción" />
+          <input type="text" name="estado" value={form.estado} onChange={handleChange} placeholder="Estado (Activo o Inactivo)" />
+          <input type="text" name="nombreLaboratorio" value={form.nombreLaboratorio} onChange={handleChange} placeholder="Nombre Laboratorio" />
+          <input type="date" name="fechaRegistro" value={form.fechaRegistro} onChange={handleChange} placeholder="Fecha de Registro" />
+          <div className="form-buttons">
+            <button type="submit">{editingCodigo ? 'Actualizar' : 'Crear'}</button>
+            <button type="button" onClick={handleClearForm}>Limpiar</button>
+          </div>
+        </form>
+      </div>
+
+      
+      {/* Formulario de Búsqueda */}
+      <div className="search-form-container">
+        <h2>Búsqueda de Producto</h2>
+       <div className="search-input-group">
+          <input 
+            type="text" 
+            value={searchCodigo} 
+            onChange={(e) => setSearchCodigo(e.target.value)} 
+            placeholder="Buscar por Código" 
+          />
+          <button onClick={handleSearch}>Buscar</button>
+          <button onClick={showAllProductos}>Ver Todos</button>
+        </div>
+      </div>
       
       {/* Tabla de Productos */}
+      <div className="table-container">
       <h2>Lista de Productos</h2>
-      <table>
+      <table className="proveedores-table">
         <thead>
           <tr>
             <th>ID</th>
@@ -165,6 +173,7 @@ const Productos = () => {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 };

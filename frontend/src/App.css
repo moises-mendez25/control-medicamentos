@@ -1,38 +1,112 @@
-.App {
-  text-align: center;
+/* Paleta de colores */
+:root {
+  --color-principal: #34495e; /* Gris oscuro para el fondo */
+  --color-secundario: #ecf0f1; /* Gris claro para el fondo del contenido */
+  --color-acento: #3498db; /* Azul vibrante */
+  --color-texto: #ffffff; /* Texto blanco para contraste */
+  --color-texto-oscuro: #2c3e50; /* Gris muy oscuro para el contenido */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Estilos generales del cuerpo */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-principal);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.app-container {
+  display: flex;
   min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: var(--color-principal);
+  color: var(--color-texto);
+  transition: width 0.3s ease;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
+  padding-top: 20px;
+}
+
+.sidebar.collapsed {
+  width: 60px;
+}
+
+/* Encabezado del sidebar */
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 0 15px 20px;
 }
 
-.App-link {
-  color: #61dafb;
+.sidebar-header h2 {
+  font-size: 1.2rem;
+  margin: 0;
+  white-space: nowrap;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.sidebar-header .toggle-btn {
+  background: none;
+  border: none;
+  color: var(--color-texto);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Menú de navegación */
+.nav-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  padding: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-left: 5px solid transparent;
+  transition: background-color 0.2s ease, border-left-color 0.2s ease;
+}
+
+.nav-item:hover {
+  background-color: #4a657e; /* Un tono más claro al pasar el mouse */
+}
+
+.nav-item.active {
+  background-color: #2c3e50;
+  border-left-color: var(--color-acento);
+}
+
+.nav-item .icon {
+  font-size: 1.2rem;
+  margin-right: 10px;
+}
+
+.sidebar.collapsed .nav-item .label {
+  display: none;
+}
+
+/* Contenido principal */
+.main-content {
+  flex-grow: 1;
+  background-color: var(--color-secundario);
+  color: var(--color-texto-oscuro);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.seccion-horizontal {
+  background-color: #385572;
+   display: flex;          /* Activa flexbox */
+  flex-direction: row;    /* Dirección horizontal (por defecto en flex) */
+  gap: 10px;              /* Espacio entre elementos */
+ color: var(--color-texto);
+  padding: 10px;
+  border-radius: 8px;
 }
