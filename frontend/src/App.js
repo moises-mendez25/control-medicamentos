@@ -1,10 +1,14 @@
 import './App.css';
+import Productos from './Productos';
 import Proveedores from './Proveedores';
+import Recepciones from './Recepciones';
 
 function App() {
   return (
     <div className="App">
-      <Proveedores />
+      {/***   <Proveedores /> */}
+      {/***   <Productos /> */}
+     <Recepciones /> 
     </div>
   );
 }
