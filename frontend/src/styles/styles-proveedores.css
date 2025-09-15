@@ -8,6 +8,8 @@
   max-width: 1200px;
 }
 
+
+
 /* Estilos para el formulario */
 .form-container {
   background-color: #ffffff;
@@ -56,6 +58,16 @@
 .form-buttons button[type="button"] {
   background-color: #bdc3c7; /* Gris */
   color: #2c3e50;
+}
+
+.proveedores-form input,
+.proveedores-form select,
+.proveedores-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
 }
 
 /* Estilos para la tabla */

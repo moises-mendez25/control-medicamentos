@@ -56,13 +56,18 @@ const Productos = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      const dataToSend = { ...form };
+      if (dataToSend.fechaRegistro === '') {
+        dataToSend.fechaRegistro = null;
+      }
+
       if (editingCodigo) {
-        await axios.put(`http://localhost:3001/productos/${editingCodigo}`, form);
+        await axios.put(`http://localhost:3001/productos/${editingCodigo}`, dataToSend);
       } else {
-        await axios.post('http://localhost:3001/productos', form);
+        await axios.post('http://localhost:3001/productos', dataToSend);
       }
       handleClearForm();
-      fetchProductos(); // Actualizar la lista después de guardar
+      fetchProductos();
     } catch (error) {
       console.error('Error saving producto:', error);
     }
@@ -104,18 +109,22 @@ const Productos = () => {
 
   return (
     <div>
-      
-
       {/* Formulario de Creación/Edición */}
       <div className="form-container">
-        <h2>{editingCodigo ? 'Actualizar Producto' : 'Crear Producto' }</h2>
+        <h2>{editingCodigo ? 'Actualizar Producto' : 'Crear Producto'}</h2>
         <form onSubmit={handleSubmit} className="proveedores-form">
           <input type="text" name="codigo" value={form.codigo} onChange={handleChange} placeholder="Código" required />
           <input type="text" name="nombre" value={form.nombre} onChange={handleChange} placeholder="Nombre" required />
           <input type="text" name="descripcion" value={form.descripcion} onChange={handleChange} placeholder="Descripción" />
-          <input type="text" name="estado" value={form.estado} onChange={handleChange} placeholder="Estado (Activo o Inactivo)" />
+          {/* Campo de selección para el estado */}
+          <select name="estado" value={form.estado} onChange={handleChange} required>
+            <option value="">Seleccione un estado</option>
+            <option value="activo">Activo</option>
+            <option value="inactivo">Inactivo</option>
+          </select>
           <input type="text" name="nombreLaboratorio" value={form.nombreLaboratorio} onChange={handleChange} placeholder="Nombre Laboratorio" />
-          <input type="date" name="fechaRegistro" value={form.fechaRegistro} onChange={handleChange} placeholder="Fecha de Registro" />
+          <label htmlFor="fechaRegistro">Fecha registro:</label>
+          <input type="date" id='fechaRegistro' name="fechaRegistro" value={form.fechaRegistro} onChange={handleChange} placeholder="Fecha de Registro" required />
           <div className="form-buttons">
             <button type="submit">{editingCodigo ? 'Actualizar' : 'Crear'}</button>
             <button type="button" onClick={handleClearForm}>Limpiar</button>
@@ -123,56 +132,55 @@ const Productos = () => {
         </form>
       </div>
 
-      
       {/* Formulario de Búsqueda */}
       <div className="search-form-container">
         <h2>Búsqueda de Producto</h2>
-       <div className="search-input-group">
-          <input 
-            type="text" 
-            value={searchCodigo} 
-            onChange={(e) => setSearchCodigo(e.target.value)} 
-            placeholder="Buscar por Código" 
+        <div className="search-input-group">
+          <input
+            type="text"
+            value={searchCodigo}
+            onChange={(e) => setSearchCodigo(e.target.value)}
+            placeholder="Buscar por Código"
           />
           <button onClick={handleSearch}>Buscar</button>
           <button onClick={showAllProductos}>Ver Todos</button>
         </div>
       </div>
-      
+
       {/* Tabla de Productos */}
       <div className="table-container">
-      <h2>Lista de Productos</h2>
-      <table className="proveedores-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Código</th>
-            <th>Nombre</th>
-            <th>Descripción</th>
-            <th>Estado</th>
-            <th>Laboratorio</th>
-            <th>Fecha Registro</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          {productosToShow.map(producto => (
-            <tr key={producto.codigo}>
-              <td>{producto.idProducto}</td>
-              <td>{producto.codigo}</td>
-              <td>{producto.nombre}</td>
-              <td>{producto.descripcion}</td>
-              <td>{producto.estado}</td>
-              <td>{producto.nombreLaboratorio}</td>
-              <td>{producto.fechaRegistro ? producto.fechaRegistro.slice(0, 10) : ''}</td>
-              <td>
-                <button onClick={() => handleEdit(producto)}>Editar</button>
-                <button onClick={() => handleDelete(producto.codigo)}>Eliminar</button>
-              </td>
+        <h2>Lista de Productos</h2>
+        <table className="proveedores-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Código</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Estado</th>
+              <th>Laboratorio</th>
+              <th>Fecha Registro</th>
+              <th>Acciones</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {productosToShow.map(producto => (
+              <tr key={producto.codigo}>
+                <td>{producto.idProducto}</td>
+                <td>{producto.codigo}</td>
+                <td>{producto.nombre}</td>
+                <td>{producto.descripcion}</td>
+                <td>{producto.estado}</td>
+                <td>{producto.nombreLaboratorio}</td>
+                <td>{producto.fechaRegistro ? producto.fechaRegistro.slice(0, 10) : ''}</td>
+                <td>
+                  <button onClick={() => handleEdit(producto)}>Editar</button>
+                  <button onClick={() => handleDelete(producto.codigo)}>Eliminar</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );

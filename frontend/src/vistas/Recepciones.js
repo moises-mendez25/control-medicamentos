@@ -136,13 +136,15 @@ const Recepciones = () => {
       <div className="form-container">
         <h2>{editingId ? 'Actualizar Recepción' : 'Crear Recepción'}</h2>
         <form onSubmit={handleSubmit} className="proveedores-form">
-          <input type="datetime-local" name="fechaHoraRecepcion" value={form.fechaHoraRecepcion} onChange={handleChange} placeholder="Fecha y Hora de Recepción" required />
+          <label htmlFor="fechaHoraRecepcion">Fecha y Hora Receccion: </label>
+          <input type="datetime-local" id='fechaHoraRecepcion' name="fechaHoraRecepcion" value={form.fechaHoraRecepcion} onChange={handleChange} placeholder="Fecha y Hora de Recepción" required />
           <input type="text" name="numeroFactura" value={form.numeroFactura} onChange={handleChange} placeholder="Número de Factura" required />
           <input type="number" name="cantidad" value={form.cantidad} onChange={handleChange} placeholder="Cantidad" required />
-          <input type="text" name="lote" value={form.lote} onChange={handleChange} placeholder="Lote" />
-          <input type="text" name="registroInvima" value={form.registroInvima} onChange={handleChange} placeholder="Registro INVIMA" />
-          <input type="date" name="fechaVencimiento" value={form.fechaVencimiento} onChange={handleChange} placeholder="Fecha de Vencimiento" />
-          <input type="text" name="descripcionEstado" value={form.descripcionEstado} onChange={handleChange} placeholder="Descripción de Estado" />
+          <input type="text" name="lote" value={form.lote} onChange={handleChange} placeholder="Lote" required />
+          <input type="text" name="registroInvima" value={form.registroInvima} onChange={handleChange} placeholder="Registro INVIMA" required />
+          <label htmlFor="fechaVencimiento">Fecha de Vencimiento: </label>
+          <input type="date" id="fechaVencimiento" name="fechaVencimiento" value={form.fechaVencimiento} onChange={handleChange} placeholder="Fecha de Vencimiento" required />
+          <input type="text" name="descripcionEstado" value={form.descripcionEstado} onChange={handleChange} placeholder="Descripción de Estado" required />
           
           {/* Menú desplegable para seleccionar el Producto */}
           <select name="productoId" value={form.productoId} onChange={handleChange} required>
